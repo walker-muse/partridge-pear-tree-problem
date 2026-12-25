@@ -41,6 +41,8 @@ P = {}          # placeholders for prose (preformatted strings or numbers)
 def sig(x, digits=2):
     """Two significant figures, plain notation where readable."""
     if x == 0: return "0"
+    if digits==1 and abs(x)>=10:
+        return f"{round(x,-(int(math.floor(math.log10(abs(x)))))):,.0f}"
     if abs(x) >= 100:
         r = round(x, -(int(math.floor(math.log10(abs(x)))) - 1))
         return f"{r:,.0f}"
@@ -48,6 +50,9 @@ def sig(x, digits=2):
         return f"{x:.{digits-1}e}".replace("e-0", "e-").replace("e+0", "e")
     return f"{x:.{digits}g}"
 
+def pct1(frac):
+    """One significant figure percent for products of guessed inputs."""
+    return sig(100*frac,1)+r"\%"
 def pct(frac):
     """Probability fraction as a percent string at two significant figures,
     keeping extra digits only where rounding to 100 would erase the point."""
@@ -77,16 +82,27 @@ put("global_pear_share_pct", 100 * global_pear_share, pct(global_pear_share))
 put("global_pear_one_in", 1 / global_pear_share, sig(1 / global_pear_share))
 put("pear_production_mt", v("pear_production_t") / 1e6, sig(v("pear_production_t") / 1e6))
 put("pear_yield_t_ha", pear_yield, sig(pear_yield))
-put("farmland_pear_share_pct", 100 * v("farmland_pear_share"), pct(v("farmland_pear_share")))
-put("farmland_pear_one_in", 1 / v("farmland_pear_share"), sig(1 / v("farmland_pear_share")))
-put("farmland_vs_global", v("farmland_pear_share") / global_pear_share,
-    sig(v("farmland_pear_share") / global_pear_share))
+share_prevalence = pear_trees / (v("agricultural_land_ha") * v("farmland_tree_density_per_ha"))
+share_low = pear_trees / (v("agricultural_land_ha") * inp["farmland_tree_density_per_ha"]["high"])
+share_high = pear_trees / (v("agricultural_land_ha") * inp["farmland_tree_density_per_ha"]["low"])
+put("ag_land_bha", v("agricultural_land_ha")/1e9, sig(v("agricultural_land_ha")/1e9))
+put("farmland_density", v("farmland_tree_density_per_ha"), sig(v("farmland_tree_density_per_ha")))
+put("farmland_density_low", inp["farmland_tree_density_per_ha"]["low"], sig(inp["farmland_tree_density_per_ha"]["low"]))
+put("farmland_density_high", inp["farmland_tree_density_per_ha"]["high"], sig(inp["farmland_tree_density_per_ha"]["high"]))
+put("farmland_pear_share_pct", 100*share_prevalence, pct(share_prevalence))
+put("farmland_pear_share_low_pct", 100*share_low, pct(share_low))
+put("farmland_pear_share_high_pct", 100*share_high, pct(share_high))
+put("farmland_pear_one_in", 1/share_prevalence, sig(1/share_prevalence))
+put("farmland_vs_global", share_prevalence/global_pear_share, sig(share_prevalence/global_pear_share))
+put("share_vs_old_anchor", share_prevalence/0.001, sig(share_prevalence/0.001))
+put("pref_low", inp["pear_preference_multiplier"]["low"], sig(inp["pear_preference_multiplier"]["low"]))
+put("pref_high", inp["pear_preference_multiplier"]["high"], sig(inp["pear_preference_multiplier"]["high"]))
 put("orchard_pear_share_pct", 100 * v("orchard_pear_share"), pct(v("orchard_pear_share")))
 
 # ------------------------------------------------------------- estimand 1
 grey_tree_frac = v("grey_tree_minutes_per_week") / (7 * 24 * 60)
 red_tree_frac = v("red_tree_minutes_per_day") / (24 * 60)
-share = v("farmland_pear_share")
+share = pear_trees / (v("agricultural_land_ha") * v("farmland_tree_density_per_ha")) * v("pear_preference_multiplier")
 p_grey = grey_tree_frac * share
 p_red = red_tree_frac * share
 p_arboreal = v("arboreal_tree_fraction") * share
@@ -102,8 +118,8 @@ put("grey_any_tree_pct", 100 * grey_tree_frac, pct(grey_tree_frac))
 put("red_any_tree_pct", 100 * red_tree_frac, pct(red_tree_frac))
 put("grey_ground_pct", 100 * (1 - grey_tree_frac), r"99.99\%")
 put("red_ground_pct", 100 * (1 - red_tree_frac), sig(100 * (1 - red_tree_frac)) + r"\%")
-put("p_grey_pct", 100 * p_grey, pct(p_grey))
-put("p_red_pct", 100 * p_red, pct(p_red))
+put("p_grey_pct", 100 * p_grey, pct1(p_grey))
+put("p_red_pct", 100 * p_red, pct1(p_red))
 put("p_grey_one_in", 1 / p_grey, sig(1 / p_grey))
 put("p_red_one_in", 1 / p_red, sig(1 / p_red))
 put("grey_minutes_year", p_grey * minutes_year, sig(p_grey * minutes_year))
@@ -111,7 +127,7 @@ put("red_minutes_year", p_red * minutes_year, sig(p_red * minutes_year))
 put("grey_seconds_year", p_grey * minutes_year * 60, sig(p_grey * minutes_year * 60))
 put("red_vs_grey", p_red / p_grey, sig(p_red / p_grey))
 put("arboreal_tree_pct", 100 * v("arboreal_tree_fraction"), pct(v("arboreal_tree_fraction")))
-put("p_arboreal_pct", 100 * p_arboreal, pct(p_arboreal))
+put("p_arboreal_pct", 100 * p_arboreal, pct1(p_arboreal))
 put("arboreal_vs_red", p_arboreal / p_red, sig(p_arboreal / p_red))
 # orchard scenario and global-share scenario
 put("p_grey_orchard_pct", 100 * grey_tree_frac * v("orchard_pear_share"),
@@ -130,6 +146,15 @@ for sp, p, nname in (("grey", p_grey, "grey_covey_size"), ("red", p_red, "red_co
     put(f"{sp}_covey_size", n, sig(n))
     put(f"p_{sp}_covey_pct", 100 * p_any, pct(p_any))
     put(f"p_{sp}_covey_one_in", 1 / p_any, sig(1 / p_any))
+# timed observer scenario and detection-limit bound (M1, M3)
+put("observer_window_hours", v("observer_window_hours"), sig(v("observer_window_hours")))
+put("observer_factor", 24/v("observer_window_hours"), sig(24/v("observer_window_hours"),1))
+put("p_grey_timed_pct", 100*p_grey*24/v("observer_window_hours"), pct1(p_grey*24/v("observer_window_hours")))
+put("p_red_timed_pct", 100*p_red*24/v("observer_window_hours"), pct1(p_red*24/v("observer_window_hours")))
+put("roost_nights", 927, "927")
+put("roost_bound_pct", 100*3/927, pct(3/927))
+for h in (1000,10000,100000):
+    put(f"detect_{h}_min_week", 3/h*7*24*60, sig(3/h*7*24*60,1))
 # rejected naive metric: uniform choice among all trees, ignoring behaviour,
 # i.e. pear share alone, and a second naive version with half of life in trees
 put("naive_uniform_pct", 100 * share, pct(share))
@@ -148,7 +173,9 @@ N = 400_000
 def logu(name, n=N):
     lo, hi = inp[name]["low"], inp[name]["high"]
     return np.exp(rng.uniform(math.log(lo), math.log(hi), n))
-mc_share = logu("farmland_pear_share")
+mc_density = logu("farmland_tree_density_per_ha")
+mc_pref = logu("pear_preference_multiplier")
+mc_share = np.minimum(0.99, pear_trees/(v("agricultural_land_ha")*mc_density)*mc_pref)
 mc_grey = logu("grey_tree_minutes_per_week") / (7 * 24 * 60) * mc_share
 mc_red = logu("red_tree_minutes_per_day") / (24 * 60) * mc_share
 for sp, arr in (("grey", mc_grey), ("red", mc_red)):
@@ -160,19 +187,19 @@ def logvar(name):
     lo, hi = inp[name]["low"], inp[name]["high"]
     return (math.log(hi / lo) ** 2) / 12
 for sp, tname in (("grey", "grey_tree_minutes_per_week"), ("red", "red_tree_minutes_per_day")):
-    vt, vs = logvar(tname), logvar("farmland_pear_share")
-    put(f"varshare_{sp}_time_pct", 100 * vt / (vt + vs), sig(100 * vt / (vt + vs)) + r"\%")
-    put(f"varshare_{sp}_share_pct", 100 * vs / (vt + vs), sig(100 * vs / (vt + vs)) + r"\%")
+    vt, vs, vp = logvar(tname), logvar("farmland_tree_density_per_ha"), logvar("pear_preference_multiplier")
+    tot=vt+vs+vp
+    put(f"varshare_{sp}_time_pct", 100*vt/tot, sig(100*vt/tot)+r"\%")
+    put(f"varshare_{sp}_share_pct", 100*vs/tot, sig(100*vs/tot)+r"\%")
+    put(f"varshare_{sp}_pref_pct", 100*vp/tot, sig(100*vp/tot)+r"\%")
 
 # one-at-a-time stress tests for estimand 1
 stress_rows = []
 def stress(label, p_g, p_r):
     stress_rows.append(dict(label=label, p_grey=p_g, p_red=p_r))
 stress("central", p_grey, p_red)
-stress("pear share low", grey_tree_frac * inp["farmland_pear_share"]["low"],
-       red_tree_frac * inp["farmland_pear_share"]["low"])
-stress("pear share high", grey_tree_frac * inp["farmland_pear_share"]["high"],
-       red_tree_frac * inp["farmland_pear_share"]["high"])
+stress("pear prevalence low", grey_tree_frac*share_low, red_tree_frac*share_low)
+stress("pear prevalence high", grey_tree_frac*share_high, red_tree_frac*share_high)
 stress("tree time low",
        inp["grey_tree_minutes_per_week"]["low"] / (7 * 24 * 60) * share,
        inp["red_tree_minutes_per_day"]["low"] / (24 * 60) * share)
@@ -183,17 +210,19 @@ stress("global pear share", grey_tree_frac * global_pear_share,
        red_tree_frac * global_pear_share)
 stress("orchard pear share", grey_tree_frac * v("orchard_pear_share"),
        red_tree_frac * v("orchard_pear_share"))
+stress("preference low", p_grey*inp["pear_preference_multiplier"]["low"], p_red*inp["pear_preference_multiplier"]["low"])
+stress("preference high", p_grey*inp["pear_preference_multiplier"]["high"], p_red*inp["pear_preference_multiplier"]["high"])
 with open(os.path.join(ROOT, "results/stress_estimand1.csv"), "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["label", "p_grey", "p_red"]); w.writeheader()
     w.writerows(stress_rows)
-put("stress_grey_min_pct", 100 * min(r["p_grey"] for r in stress_rows[1:6]),
-    pct(min(r["p_grey"] for r in stress_rows[1:6])))
-put("stress_grey_max_pct", 100 * max(r["p_grey"] for r in stress_rows[1:6]),
-    pct(max(r["p_grey"] for r in stress_rows[1:6])))
-put("stress_red_min_pct", 100 * min(r["p_red"] for r in stress_rows[1:6]),
-    pct(min(r["p_red"] for r in stress_rows[1:6])))
-put("stress_red_max_pct", 100 * max(r["p_red"] for r in stress_rows[1:6]),
-    pct(max(r["p_red"] for r in stress_rows[1:6])))
+put("stress_grey_min_pct", 100 * min(r["p_grey"] for r in stress_rows[1:6]+stress_rows[7:9]),
+    pct(min(r["p_grey"] for r in stress_rows[1:6]+stress_rows[7:9])))
+put("stress_grey_max_pct", 100 * max(r["p_grey"] for r in stress_rows[1:6]+stress_rows[7:9]),
+    pct(max(r["p_grey"] for r in stress_rows[1:6]+stress_rows[7:9])))
+put("stress_red_min_pct", 100 * min(r["p_red"] for r in stress_rows[1:6]+stress_rows[7:9]),
+    pct(min(r["p_red"] for r in stress_rows[1:6]+stress_rows[7:9])))
+put("stress_red_max_pct", 100 * max(r["p_red"] for r in stress_rows[1:6]+stress_rows[7:9]),
+    pct(max(r["p_red"] for r in stress_rows[1:6]+stress_rows[7:9])))
 
 # ------------------------------------------------------------- estimand 2
 steps = ["gift_source_bird", "gift_source_tree", "gift_same_day", "gift_stay_in_tree"]
@@ -203,8 +232,8 @@ for s in steps:
     put(s + "_high_pct", 100 * inp[s]["high"], pct(inp[s]["high"]))
 p_assembled = v("gift_source_bird") * v("gift_source_tree") * v("gift_same_day")
 p_given_literal = p_assembled * v("gift_stay_in_tree")
-put("p_given_assembled_pct", 100 * p_assembled, pct(p_assembled))
-put("p_given_literal_pct", 100 * p_given_literal, pct(p_given_literal))
+put("p_given_assembled_pct", 100 * p_assembled, pct1(p_assembled))
+put("p_given_literal_pct", 100 * p_given_literal, pct1(p_given_literal))
 put("p_ornament_pct", 100 * v("ornament_success"), pct(v("ornament_success")))
 # stress: all steps low / all steps high, and stay step alone
 p_low = math.prod(inp[s]["low"] for s in steps)
@@ -296,10 +325,10 @@ p_full_literal = p_full_assembled * v("gift_stay_in_tree") ** 12
 for name in ("unit_success_bird", "unit_success_ring", "unit_success_performer",
              "unit_success_tree", "day_schedule_success"):
     put(name + "_pct", 100 * v(name), pct(v(name)))
-put("p_units_pct", 100 * p_units, pct(p_units))
+put("p_units_pct", 100 * p_units, pct1(p_units))
 put("p_schedule_pct", 100 * p_schedule, pct(p_schedule))
-put("p_full_assembled_pct", 100 * p_full_assembled, pct(p_full_assembled))
-put("p_full_literal_pct", 100 * p_full_literal, pct(p_full_literal))
+put("p_full_assembled_pct", 100 * p_full_assembled, pct1(p_full_assembled))
+put("p_full_literal_pct", 100 * p_full_literal, pct1(p_full_literal))
 put("p_full_literal_one_in", 1 / p_full_literal, sig(1 / p_full_literal))
 put("stay_twelve_pct", 100 * v("gift_stay_in_tree") ** 12, pct(v("gift_stay_in_tree") ** 12))
 # uniform per-unit success benchmarks over all 364 units
@@ -330,9 +359,27 @@ put("p_full_stay_high_pct", 100 * p_full_assembled * inp["gift_stay_in_tree"]["h
 put("flip_uniform_unit_pct", 100 * 0.5 ** (1 / total_units), r"99.81\%")
 put("expected_failed_units", total_units * (1 - 0.99), sig(total_units * (1 - 0.99)))
 # ratio headlines for the abstract and conclusion
-put("given_vs_natural_red", p_given_literal / p_red, sig(p_given_literal / p_red))
-put("full_literal_vs_grey", p_full_literal / p_grey, sig(p_full_literal / p_grey))
+put("given_vs_natural_red", p_given_literal / p_red, sig(p_given_literal / p_red,1))
 
+# Monte Carlo intervals for estimands 2 and 3 (M5): uniform over stated ranges
+def unif(name,n=N): return rng.uniform(inp[name]["low"], inp[name]["high"], n)
+mc_assembled = unif("gift_source_bird")*unif("gift_source_tree")*unif("gift_same_day")
+mc_given = mc_assembled*unif("gift_stay_in_tree")
+mc_full = (unif("unit_success_bird")**birds_total*unif("unit_success_ring")**rings_total
+           *unif("unit_success_performer")**performers_total*unif("unit_success_tree")**trees_total
+           *unif("day_schedule_success")**12)
+mc_full_literal = mc_full*unif("gift_stay_in_tree")**12
+for name,arr in (("mc_given_assembled",mc_assembled),("mc_given_literal",mc_given),
+                 ("mc_full_assembled",mc_full),("mc_full_literal",mc_full_literal)):
+    for q,lab in ((50,"median"),(5,"p05"),(95,"p95")):
+        val=float(np.percentile(arr,q)); put(f"{name}_{lab}_pct",100*val,pct1(val))
+put("p_units_no_rings_pct",100*p_units/v("unit_success_ring")**rings_total,pct1(p_units/v("unit_success_ring")**rings_total))
+put("ring_failure_share_pct",100*(1-v("unit_success_ring")**rings_total),pct(1-v("unit_success_ring")**rings_total))
+put("internet_pair_price",570.18,money(570.18)); put("internet_one_set",57216.78,money(57216.78))
+# reconciliation stress: partridge pairs at gift-chain rates instead of unit rates
+p_full_gift_rates = p_full_assembled/(v("unit_success_bird")*v("unit_success_tree"))**12 * p_assembled**12
+put("p_full_gift_rates_pct",100*p_full_gift_rates,pct1(p_full_gift_rates))
+put("gift_rates_factor",p_full_assembled/p_full_gift_rates,sig(p_full_assembled/p_full_gift_rates))
 # per-day cumulative table for figures and the appendix table
 rows, cum_units, cum_cost = [], 0, 0.0
 for d in range(1, 13):
@@ -352,18 +399,19 @@ with open(os.path.join(ROOT, "results/gift_table.csv"), "w", newline="") as fh:
                         repetitions=g["repetitions"], units_total=g["units_total"],
                         cost_true_usd=round(g["cost_true"], 2), category=g["category"]))
 # headline comparison table for figures
+def q(arr,x): return float(np.percentile(arr,x))
 headline = [
-    ("Grey partridge, random instant", p_grey),
-    ("Red-legged partridge, random instant", p_red),
-    ("Tree-using songbird, random instant", p_arboreal),
-    ("Full list, literal", p_full_literal),
-    ("Full list, assembled", p_full_assembled),
-    ("Deliberate gift, literal", p_given_literal),
-    ("Deliberate gift, assembled", p_assembled),
-    ("Ornament version", v("ornament_success")),
+    ("Grey partridge, time share", p_grey, q(mc_grey,5), q(mc_grey,95)),
+    ("Red-legged partridge, time share", p_red, q(mc_red,5), q(mc_red,95)),
+    ("Tree-using songbird, time share", p_arboreal, 0.5*q(mc_share,5), 0.5*q(mc_share,95)),
+    ("Full list, literal", p_full_literal, q(mc_full_literal,5), q(mc_full_literal,95)),
+    ("Full list, assembled", p_full_assembled, q(mc_full,5), q(mc_full,95)),
+    ("Deliberate gift, literal", p_given_literal, q(mc_given,5), q(mc_given,95)),
+    ("Deliberate gift, assembled", p_assembled, q(mc_assembled,5), q(mc_assembled,95)),
+    ("Ornament version", v("ornament_success"), inp["ornament_success"]["low"], inp["ornament_success"]["high"]),
 ]
 with open(os.path.join(ROOT, "results/headline.csv"), "w", newline="") as fh:
-    w = csv.writer(fh); w.writerow(["label", "probability"])
+    w = csv.writer(fh); w.writerow(["label", "probability", "low", "high"])
     w.writerows(headline)
 
 json.dump(R, open(os.path.join(ROOT, "results/summary.json"), "w"), indent=1, sort_keys=True)

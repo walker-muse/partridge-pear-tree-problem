@@ -25,7 +25,8 @@ with open(os.path.join(ROOT, "data/gift_prices.csv")) as fh:
         gifts.append((int(row["k"]), float(row["price_set_usd"])))
 
 # 1. Deterministic recompute of estimand 1, no random draws.
-share = inp["farmland_pear_share"]
+share = (inp["pear_area_ha"]*inp["pear_density_per_ha"]/(inp["agricultural_land_ha"]*inp["farmland_tree_density_per_ha"])
+         * inp["pear_preference_multiplier"])
 p_grey = inp["grey_tree_minutes_per_week"] / (7 * 1440) * share
 p_red = inp["red_tree_minutes_per_day"] / 1440 * share
 check("grey headline recompute", abs(100 * p_grey - R["p_grey_pct"]) < 1e-9,
@@ -71,9 +72,9 @@ true_cost = sum((13 - k) * p for k, p in gifts)
 true_by_day = sum(sum(p for k, p in gifts if k <= d) for d in range(1, 13))
 check("true cost two summations", abs(true_cost - true_by_day) < 0.01,
       f"${true_cost:,.2f} vs ${true_by_day:,.2f}")
-check("REALITY one-set total vs published", abs(one_set - 52983.24) < 0.01,
+check("TRANSCRIPTION one-set total vs published", abs(one_set - 52983.24) < 0.01,
       f"recomputed ${one_set:,.2f} vs published $52,983.24")
-check("REALITY true cost vs published", abs(true_cost - 223602.76) < 0.01,
+check("TRANSCRIPTION true cost vs published", abs(true_cost - 223602.76) < 0.01,
       f"recomputed ${true_cost:,.2f} vs published $223,602.76")
 
 # 5. Estimand 2 and 3 joint probabilities recomputed independently.
@@ -103,7 +104,7 @@ for sp in ("grey", "red"):
     check(f"MC median {sp} near central", 0.2 < ratio < 5, f"ratio {ratio:.2f}")
     check(f"MC interval {sp} ordered",
           R[f"mc_{sp}_p05_pct"] < R[f"mc_{sp}_median_pct"] < R[f"mc_{sp}_p95_pct"])
-    s = R[f"varshare_{sp}_time_pct"] + R[f"varshare_{sp}_share_pct"]
+    s = R[f"varshare_{sp}_time_pct"] + R[f"varshare_{sp}_share_pct"] + R[f"varshare_{sp}_pref_pct"]
     check(f"variance shares {sp} sum", abs(s - 100) < 0.5, f"{s:.1f}%")
     check(f"stress bracket {sp}",
           R[f"stress_{sp}_min_pct"] < R[f"p_{sp}_pct"] < R[f"stress_{sp}_max_pct"])
@@ -118,6 +119,21 @@ check("perch budgets labelled assumed",
           if r["name"] in ("grey_tree_minutes_per_week", "red_tree_minutes_per_day",
                            "gift_attempt_rate", "gift_stay_in_tree")))
 
+print("base checks done")
+
+# 8. Revision checks: per-area share, detection bound, MC intervals, gift-rate stress.
+check("per-area pear share", abs(100*share - R["farmland_pear_share_pct"]) < 1e-9,
+      f"{100*share:.3g}%")
+check("detection bound roost nights", abs(R["roost_bound_pct"] - 100*3/927) < 1e-9)
+for name in ("mc_given_literal","mc_given_assembled","mc_full_assembled","mc_full_literal"):
+    check(f"MC interval {name} ordered",
+          R[f"{name}_p05_pct"] <= R[f"{name}_median_pct"] <= R[f"{name}_p95_pct"])
+gift_factor = ((inp["unit_success_bird"]*inp["unit_success_tree"])/
+               (inp["gift_source_bird"]*inp["gift_source_tree"]*inp["gift_same_day"]))**12
+check("gift-rate stress factor", abs(gift_factor - R["gift_rates_factor"]) < 1e-6,
+      f"factor {gift_factor:.3g}")
+check("rings nearly inert", R["p_units_no_rings_pct"] < 1.1*R["p_units_pct"],
+      f"{R['p_units_pct']:.3g}% to {R['p_units_no_rings_pct']:.3g}%")
 if fails:
     print(f"{len(fails)} check(s) failed"); sys.exit(1)
-print("all checks passed")
+print("revision checks passed")

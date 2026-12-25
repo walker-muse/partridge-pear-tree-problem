@@ -16,12 +16,15 @@ plt.rcParams.update({"font.size": 8, "axes.spines.top": False,
 rows = list(csv.DictReader(open(os.path.join(ROOT, "results/headline.csv"))))
 labels = [r["label"].replace(", ", ",\n") for r in rows]
 vals = [100 * float(r["probability"]) for r in rows]
+lo = [100 * float(r["low"]) for r in rows]; hi=[100*float(r["high"]) for r in rows]
 fig, ax = plt.subplots(figsize=(3.4, 3.6))
 y = np.arange(len(rows))
 ax.barh(y, vals, color="#4a7c59")
+ax.errorbar(vals, y, xerr=[[max(v-l,0) for v,l in zip(vals,lo)],[max(h-v,0) for v,h in zip(vals,hi)]],
+            fmt="none", ecolor="#333333", elinewidth=0.8, capsize=2)
 ax.set_yticks(y, labels, fontsize=6.5)
 ax.set_xscale("log")
-ax.set_xlabel("Probability (percent, log scale)")
+ax.set_xlabel("Percent (log scale), whiskers are Monte Carlo intervals")
 ax.invert_yaxis()
 for yi, val in zip(y, vals):
     ax.text(val * 1.4, yi, f"{val:.2g}%", va="center", fontsize=6.5)
