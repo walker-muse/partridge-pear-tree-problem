@@ -3,7 +3,10 @@ pear_area_ha,1400000,1200000,1600000,data_approx,ha,World pear area harvested 20
 pear_density_per_ha,550,270,1120,data_approx,trees per ha,Central value inside published central-leader range 500 to 600; stress range spans traditional wide spacing to spindle systems
 global_trees,3040000000000,2000000000000,4000000000000,data,trees,Published global forest tree estimate 3.04 trillion; stress range is an assumed bracket around it
 pear_production_t,27600000,25000000,30000000,data_approx,tonnes,World pear production 2024 reported as 27.6 million tonnes; secondary summary of FAOSTAT used only for yield check
-farmland_pear_share,0.001,0.0001,0.01,assumed,fraction of perchable trees,Assumed pear share of perchable trees in partridge farmland; anchored in order of magnitude by the global share computed in the model
+agricultural_land_ha,4600000000,4500000000,4800000000,data_approx,ha,World agricultural land 2024 about 4.6 billion ha per FAO land statistics summary
+farmland_tree_density_per_ha,45,20,100,assumed,trees per ha,Assumed perchable tree density averaged over agricultural land; wood pasture literature spans about 4 to 100 trees per ha so central and range are assumed
+pear_preference_multiplier,1,0.2,5,assumed,multiplier,Selection for or against pear trees relative to prevalence when a bird perches; 1 means proportional selection
+observer_window_hours,2,1,4,assumed,hours per day,Assumed dawn and dusk window containing all tree time in the timed observer scenario
 orchard_pear_share,0.90,0.70,0.99,assumed,fraction of perchable trees,Scenario value inside or beside a pear orchard
 grey_tree_minutes_per_week,1,0.01,10,assumed,minutes per week,Guess translating ground roosting and no reported tree roosting into a small nonzero allowance for alarm landings
 red_tree_minutes_per_day,30,5,120,assumed,minutes per day,Guess translating not infrequent perching on low trees and other raised objects into a daily time budget
