@@ -1,0 +1,13 @@
+k,gift,price_set_usd,repetitions,units_total,cost_true_usd,category
+1,Partridge in a pear tree,430.18,12,12,5162.16,bird_and_tree
+2,Two turtle doves,750.0,11,22,8250.0,bird
+3,Three French hens,360.0,10,30,3600.0,bird
+4,Four calling birds,599.96,9,36,5399.64,bird
+5,Five gold rings,1649.9,8,40,13199.2,ring
+6,Six geese a-laying,930.0,7,42,6510.0,bird
+7,Seven swans a-swimming,13387.5,6,42,80325.0,bird
+8,Eight maids a-milking,156.16,5,40,780.8,performer
+9,Nine ladies dancing,9193.44,4,36,36773.76,performer
+10,Ten lords a-leaping,17000.0,3,30,51000.0,performer
+11,Eleven pipers piping,4076.1,2,22,8152.2,performer
+12,Twelve drummers drumming,4450.0,1,12,4450.0,performer
