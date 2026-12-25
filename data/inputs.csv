@@ -1,0 +1,23 @@
+name,value,low,high,basis,unit,note
+pear_area_ha,1400000,1200000,1600000,data_approx,ha,World pear area harvested 2024 reported as 1.4 million ha across 88 reporting countries; secondary summary of FAOSTAT
+pear_density_per_ha,550,270,1120,data_approx,trees per ha,Central value inside published central-leader range 500 to 600; stress range spans traditional wide spacing to spindle systems
+global_trees,3040000000000,2000000000000,4000000000000,data,trees,Published global forest tree estimate 3.04 trillion; stress range is an assumed bracket around it
+pear_production_t,27600000,25000000,30000000,data_approx,tonnes,World pear production 2024 reported as 27.6 million tonnes; secondary summary of FAOSTAT used only for yield check
+farmland_pear_share,0.001,0.0001,0.01,assumed,fraction of perchable trees,Assumed pear share of perchable trees in partridge farmland; anchored in order of magnitude by the global share computed in the model
+orchard_pear_share,0.90,0.70,0.99,assumed,fraction of perchable trees,Scenario value inside or beside a pear orchard
+grey_tree_minutes_per_week,1,0.01,10,assumed,minutes per week,Guess translating ground roosting and no reported tree roosting into a small nonzero allowance for alarm landings
+red_tree_minutes_per_day,30,5,120,assumed,minutes per day,Guess translating not infrequent perching on low trees and other raised objects into a daily time budget
+arboreal_tree_fraction,0.50,0.25,0.75,assumed,fraction of time,Baseline for a generic tree-using songbird; not a named species estimate
+grey_covey_size,15,10,20,data_approx,birds,Published non-breeding flock size typically 10 to 20 for grey partridge
+red_covey_size,12,6,25,assumed,birds,Assumed covey size for the at-least-one calculation only
+gift_source_bird,0.85,0.50,0.98,assumed,probability,Deliberate gift chain step; a live bird is priced in the 2026 index so a market exists but success rate is guessed
+gift_source_tree,0.95,0.70,0.995,assumed,probability,Deliberate gift chain step; a pear tree is priced in the 2026 index but winter availability success is guessed
+gift_same_day,0.90,0.60,0.99,assumed,probability,Both components arrive for the same presentation day
+gift_stay_in_tree,0.40,0.05,0.80,assumed,probability,Unrestrained bird remains in the tree for a one minute presentation
+ornament_success,0.98,0.90,0.999,assumed,probability,Baseline artificial or ornament version procured and placed as intended
+gift_attempt_rate,0.000001,0.0000001,0.00001,assumed,attempts per recipient season,Pure guess for unconditional receipt; no measurement was found
+unit_success_bird,0.99,0.95,0.999,assumed,probability,Per bird unit procured and delivered as specified in the full list model
+unit_success_ring,0.999,0.99,0.9999,assumed,probability,Per ring unit procured and delivered as specified
+unit_success_performer,0.98,0.90,0.995,assumed,probability,Per performer slot filled and performed as specified
+unit_success_tree,0.99,0.90,0.999,assumed,probability,Per pear tree unit procured and delivered as specified
+day_schedule_success,0.98,0.90,0.999,assumed,probability,Each of the twelve delivery days lands on schedule given the units exist
