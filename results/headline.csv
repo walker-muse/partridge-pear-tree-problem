@@ -1,9 +1,9 @@
-label,probability
-"Grey partridge, random instant",9.920634920634921e-08
-"Red-legged partridge, random instant",2.0833333333333333e-05
-"Tree-using songbird, random instant",0.0005
-"Full list, literal",1.0428001173136151e-07
-"Full list, assembled",0.006215573056421366
-"Deliberate gift, literal",0.2907
-"Deliberate gift, assembled",0.72675
-Ornament version,0.98
+label,probability,low,high
+"Grey partridge, time share",3.6902844873859367e-07,3.075083604745251e-09,4.478619018322719e-06
+"Red-legged partridge, time share",7.749597423510466e-05,6.421181973410569e-06,0.0006338468446377845
+"Tree-using songbird, time share",0.001859903381642512,0.00034353570191480087,0.01019576564061835
+"Full list, literal",1.0428001173136151e-07,5.894464484127847e-20,2.596743731310174e-06
+"Full list, assembled",0.006215573056421366,2.818272359289246e-10,0.0030167662427736
+"Deliberate gift, literal",0.2907,0.040674098828281595,0.4384371958338217
+"Deliberate gift, assembled",0.72675,0.3099026756666536,0.7323433371437257
+Ornament version,0.98,0.9,0.999
