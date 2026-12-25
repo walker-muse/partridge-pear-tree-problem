@@ -19,26 +19,29 @@ How Likely Is It to Get One?}
 \begin{abstract}
 The song promises a partridge in a pear tree, and this paper asks how
 likely that gift is under three separate readings of the question.
-First, for a wild bird sampled at a random instant in farmland, the
-probability of being perched in a pear tree is 9.9e-6\% for a grey
-partridge and 0.0021\% for a red-legged partridge, because the
+First, as a share of time in farmland, a wild grey partridge spends
+4e-5\% of its time perched in a pear tree and a red-legged
+partridge spends 0.008\%, because the
 grey species roosts and forages on the ground with tree roosting not
 reported in the literature, while the red-legged species does sometimes
 perch on low trees. Second, a deliberate attempt to give the gift,
 priced at \$430.18 in the 2026 Christmas price index, succeeds
-with probability 29\% if the bird must actually be
-in the tree at presentation, and 73\% if delivering
+with probability 30\% if the bird must actually be
+in the tree at presentation, and 70\% if delivering
 the bird and the tree as an assembled gift is allowed to count; those
 procurement rates are guesses, labelled as guesses wherever they
-appear. Third, the full twelve days list contains 364 gift
+appear, and Monte Carlo intervals over the guessed ranges are reported
+for every reading. Probabilities built from guessed inputs are rounded
+to one significant figure. Third, the full twelve days list contains 364 gift
 units at a true cost of \$223,602.76 with repetitions, and the joint
 probability of procuring every unit and landing every delivery day on
-schedule is 0.62\%, falling to
-1.0e-5\% if every one of the twelve partridge
-presentations must also happen with the bird in the tree. The reality
-check passes exactly: recomputing the true cost from the published item
-prices and the repetition counts reproduces the published total of
-\$223,602.76 with a difference of \$0.00. The
+schedule is 0.6\%, falling to
+1e-5\% if every one of the twelve partridge
+presentations must also happen with the bird in the tree. There is no
+independent reality check for the probabilities. A transcription check
+on the costs passes exactly, recomputing the published total of
+\$223,602.76 from the item prices in the same published table,
+which validates transcription and counting only. The
 largest weakness is that no published study measures how many minutes
 per day either species actually spends perched in trees, so the natural
 occurrence headline rests on a guessed time budget translated from
@@ -57,25 +60,23 @@ intersection of animal behaviour, tree prevalence, and human
 procurement, and each of those three ingredients deserves its own
 number rather than one blended probability.
 
-This paper splits the question into three estimands and keeps them
-separate throughout. The first estimand is natural occurrence: if a
-wild partridge is sampled at a random instant, what is the probability
-that it is perched in a pear tree at that instant? The second estimand
-is receipt by gift: if someone deliberately tries to give a partridge
-in a pear tree, what is the probability that the attempt succeeds, and
-what follows for a recipient who never asked? The third estimand is
-the full list: what does it take, in counts, cost, and joint
-procurement probability, for all twelve days of gifts to arrive as
-specified? The three answers differ by orders of magnitude, and the
-differences are the finding. A deliberate gift is roughly
-14,000 times more likely to put a bird in a pear tree
-at a chosen moment than a random instant of a red-legged partridge's
-life, while the literal full list is about as probable, per attempt, as
-the random instant is for a grey partridge, a coincidence quantified
-below at a ratio of 1.1.
+This paper splits the question into three readings and keeps them
+separate throughout, because the word likely hides three different
+quantities. The first reading is a time share: what fraction of a wild
+partridge's time is spent perched in a pear tree? The second reading is
+a per attempt success probability: if someone deliberately tries to give
+a partridge in a pear tree, how often does the attempt succeed, and what
+follows for a recipient who never asked? The third reading is a joint
+per attempt probability over the full twelve days list, together with
+its exact counts and cost. Time shares and per attempt probabilities
+have different units and are never compared as if they were the same
+quantity. A deliberate gift is still roughly 4,000
+times the red-legged time share when both are expressed as fractions,
+which is stated only as a scale contrast, not as a like for like
+probability ratio.
 
 Species choice turns out to matter more than any other modelling
-decision. Published habitat summaries report that grey partridges roost
+decision. A reader question page answered by the Cornell Lab of Ornithology reports that grey partridges roost
 and forage mostly on the ground, roosting in winter in snow or at the
 bases of shrubs, with tree roosting not reported in the literature
 \cite{cornell}. A GPS tracking study of grey partridge roosts likewise
@@ -99,27 +100,44 @@ file described in the appendix.
 \begin{table}[t]
 \caption{Headline Answers by Estimand}\label{tab:headline}\centering\footnotesize
 \begin{tabular}{@{}ll@{}}\toprule
-Question & Probability\\\midrule
-Grey partridge in a pear tree, random instant & 9.9e-6\%\\
-Red-legged partridge in a pear tree, random instant & 0.0021\%\\
-Tree-using songbird in a pear tree, random instant & 0.05\%\\
-Deliberate gift, bird stays in tree & 29\%\\
-Deliberate gift, assembled bird and tree & 73\%\\
+Question & Answer\\\midrule
+Grey partridge time share in a pear tree & 4e-5\%\\
+Red-legged partridge time share in a pear tree & 0.008\%\\
+Tree-using songbird time share in a pear tree & 0.2\%\\
+Deliberate gift, bird stays in tree & 30\%\\
+Deliberate gift, assembled bird and tree & 70\%\\
 Ornament version placed as intended & 98\%\\
-Full list assembled and on schedule & 0.62\%\\
-Full list literal, every presentation in tree & 1.0e-5\%\\\bottomrule
+Full list assembled and on schedule & 0.6\%\\
+Full list literal, every presentation in tree & 1e-5\%\\\bottomrule
 \end{tabular}
 \end{table}
 
 \section{Method}
 \subsection{Natural Occurrence as a Time Budget Times a Tree Share}
-The first estimand is computed as a product of two factors,
+The first reading is a time share, computed as a product of two factors,
 \begin{equation}
 P(\text{in a pear tree}) = f_{\text{tree}} \times s_{\text{pear}},
 \end{equation}
 where $f_{\text{tree}}$ is the fraction of a bird's time spent perched
-in any tree and $s_{\text{pear}}$ is the share of perchable trees in
-its landscape that are pear trees. The product form is the hard step
+in any tree and $s_{\text{pear}}$ is the effective pear share of its
+perches. The quantity is a time share. It equals the probability that a
+uniformly random instant finds the bird in a pear tree only under an
+ergodicity assumption, namely that instants sample the bird's time
+budget uniformly. That assumption can fail in a specific way: perching
+is plausibly clumped at dawn, at dusk, and in particular seasons, so a
+random observer does worse than the time share suggests at most hours
+and a timed observer who knows when to look does far better. A timed
+observer reading is therefore reported beside the time share in the
+results, under an assumed 2 hour daily window
+containing all tree time. Further, $s_{\text{pear}}$ is a prevalence
+share, the fraction of perchable trees that are pear, used as a proxy
+for a use share, the fraction of perches that are in pear trees. The two
+coincide only if a perched partridge selects trees in proportion to
+their abundance. Selection by structure, cover, or food would break the
+proxy in either direction, so a preference multiplier, centred at one
+and stress tested from 0.2 to 5, is carried as a
+separate axis from prevalence throughout. The central case sets the
+multiplier to one, which is an assumption, not a finding. The product form is the hard step
 of this estimand, and it is computed rather than waved at: the
 behaviour literature constrains the first factor qualitatively, tree
 statistics constrain the second factor in order of magnitude, and the
@@ -136,6 +154,28 @@ and tracked roosts were in fields and grassland rather than woodland
 \cite{greyroost}. The central budget gives the grey partridge
 0.0099\% of its instants in any tree at all and
 99.99\% of its instants on the ground or in ground cover.
+Absence of reporting is not a rate, so the budget is also bounded as a
+detection limit. The GPS roost study recorded 927 roost
+nights from its tracked birds with roosts in fields and grassland
+\cite{greyroost}; zero tree roosts in that sample bounds the tree roost
+share of roost nights below about 0.32\% by the rule of
+three, at roughly ninety five percent confidence, for roosting only.
+The observation effort behind the broader claim that tree roosting is
+not reported in the literature could not be established from the
+question page that carries the claim, and this paper does not invent
+one. Instead, assumed effort scenarios show what such an absence would
+bound: zero tree events in one thousand, ten thousand, or one hundred
+thousand independent bird hours would bound tree time below about
+30, 3, or
+0.3 minutes per week respectively. The central
+budget of 1 minute per week sits inside the
+middle scenario bound and above the largest, which is the honest status
+of the guess. Grey partridges are in fact a well monitored farmland
+bird, with long running population surveys and a documented decline of
+at least ninety percent since 1970 in one national indicator
+\cite{bto,monitoring}, so encounter rates in the wild are low for a
+second, independent reason that this per bird time share does not
+capture.
 
 For the red-legged partridge, the central time budget allows
 30 minutes per day perched in trees, with a
@@ -167,12 +207,25 @@ share is a floor for the farmland question rather than the answer to
 it, because partridges live in farmland, where hedgerow, garden, and
 orchard trees make up the perchable population and the vast boreal and
 tropical forests that dominate the global count are not on offer. The
-model therefore assumes a farmland pear share of
-0.1\%, about one perchable tree in
-1,000, which is 3.9 times the
-global share. The assumed share is stress tested across two orders of
-magnitude, and an orchard scenario with a pear share of
-90\% is carried as the favourable extreme. As a
+farmland prevalence share is therefore reconstructed per unit area.
+World agricultural land was about 4.6 billion hectares in
+the most recent reported year \cite{faoland}. Spreading the orchard
+pear trees over that area at an assumed average of 45
+perchable trees per hectare of agricultural land, stress tested from
+20 to 100, gives a pear
+prevalence share of 0.37\%, about one perchable
+tree in 270, with a density driven range from
+0.17\% to 0.84\%.
+The density is assumed, not measured: published wood pasture densities
+span roughly four to one hundred trees per hectare \cite{woodpasture},
+and no global farmland tree density was found. This reconstruction
+replaces an earlier assumed share and raises the natural occurrence
+headlines by a factor of about 3.7. It is
+15 times the global share. An orchard scenario with
+a pear share of 90\% is carried as the favourable
+extreme. The reconstruction averages over all agricultural land,
+including pasture with few trees and regions with no partridges, so it
+is an order of magnitude anchor, not a landscape measurement. As a
 consistency check on the area input, world pear production of about
 28 million tonnes \cite{pearprod} over the same
 harvested area implies a yield of 20 tonnes per
@@ -191,7 +244,10 @@ probabilities are 85\% for sourcing the bird,
 of those rates is assumed. What is sourced is the existence and price
 of the market: the 2026 Christmas price index prices a partridge at
 \$20.18 and a pear tree at \$410.00, for a pair
-price of \$430.18 \cite{pnc}. The tree is
+price of \$430.18 \cite{pnc}. All prices in this paper are from the traditional column of the index,
+chosen because the gift is staged in person; the internet column prices
+the same pair at \$570.18 and one set of all gifts at
+\$57,216.78 \cite{pnc}. The tree is
 95\% of the pair price, and the assembled gift
 costs 21 times the bird alone, which is the first
 hint that the tree, not the bird, is the expensive half of the song.
@@ -200,6 +256,22 @@ by an assumed attempt rate of 1.0e-6 attempts per recipient
 per season, about one attempt per 1,000,000 recipient seasons.
 No measurement of that attempt rate was found, and it is labelled a
 pure guess wherever the unconditional number appears.
+
+The bird being priced is not the bird being modelled, and the two
+halves of the paper are split explicitly on that point. The time share
+reading describes wild grey and red-legged partridges with wild time
+budgets. The gift reading prices a captive bred game bird of the kind
+sold through game bird suppliers, which is what a price index can price;
+its behaviour in a tree is not governed by either wild time budget, and
+the staying step is a guess about that captive bred bird at presentation,
+not a deduction from the wild behaviour literature. Keeping, transporting,
+or releasing live birds is regulated in many places and carries real
+welfare obligations, including suitable housing, food, water, and
+protection from stress and predators, and wild birds in particular
+should not be captured for a gift. This paper models procurement
+arithmetic only, offers no instructions for obtaining or staging a live
+bird, and the ornament version in the baselines is the version that
+raises no welfare question at all.
 
 \subsection{The Full Twelve Days List}
 The third estimand starts from exact counting. Gift $k$ is delivered
@@ -226,10 +298,18 @@ failures arrive in correlated bunches, such as weather on a delivery
 day or one supplier failing for several gifts at once.
 
 \subsection{Monte Carlo and Variance Shares}
-For the first estimand, the two guessed factors are also sampled
-independently from log uniform distributions over their stress ranges
-with a fixed random seed, giving a median and an interval beside the
-deterministic central case. Because the model is a product, the
+For the first reading, the guessed factors, tree time, farmland tree
+density, and the preference multiplier, are sampled independently from
+log uniform distributions over their stress ranges with a fixed random
+seed, giving a median and an interval beside the deterministic central
+case. For the second and third readings, every guessed step rate is
+sampled uniformly over its stated range and propagated through the
+products, so the gift and full list probabilities carry intervals of the
+same standing as the time shares. Uniform sampling over wide per unit
+ranges, raised to hundreds of units, produces very wide full list
+intervals with medians far below the central case; that width is the
+honest consequence of the stated ranges, and it is reported rather than
+trimmed. Because the model is a product, the
 variance of the logarithm of the answer splits additively between the
 factors, and the paper reports those variance shares so that a reader
 can see which guess is doing the damage. Stress tests vary each load
@@ -243,7 +323,10 @@ Input & Central value & Stress range & Basis\\\midrule
 Pear area harvested & 1.4 million ha & --- & Data, approximate \cite{peararea}\\
 Pear orchard density & 550 trees/ha & 270--1,100 & Data, approximate \cite{orchard}\\
 Global forest trees & 3 trillion & --- & Data \cite{treecount}\\
-Pear share of farmland trees & 0.1\% & two orders of magnitude & Assumed, anchored by global share\\
+Agricultural land & 4.6 billion ha & --- & Data, approximate \cite{faoland}\\
+Farmland tree density & 45 trees/ha & 20--100 & Assumed\\
+Pear prevalence share, farmland & 0.37\% & 0.17\%--0.84\% & Derived, density assumed\\
+Pear preference multiplier & 1 & 0.2--5 & Assumed guess\\
 Pear share in orchard scenario & 90\% & --- & Assumed scenario\\
 Grey partridge tree time & 1 min/week & 0.01--10 & Assumed guess\\
 Red-legged partridge tree time & 30 min/day & 5--120 & Assumed guess\\
@@ -255,7 +338,7 @@ Source a pear tree & 95\% & 70\%--99.5\% & Assumed guess\\
 Same day assembly & 90\% & 60\%--99\% & Assumed guess\\
 Bird stays in tree & 40\% & 5\%--80\% & Assumed guess\\
 Gift attempt rate & 1.0e-6 per season & two orders of magnitude & Assumed pure guess\\
-Per bird unit success, full list & 99\% & --- & Assumed guess\\
+Per bird unit success, full list & 99\% & stated range in data & Assumed guess\\
 Per ring unit success, full list & 99.9\% & --- & Assumed guess\\
 Per performer slot success & 98\% & --- & Assumed guess\\
 Per pear tree unit success & 99\% & --- & Assumed guess\\
@@ -270,7 +353,7 @@ Pear tree price & \$410.00 & --- & Data \cite{pnc}\\
 The first metric tried for the natural occurrence question was the
 uniform tree choice metric: if a partridge is in a tree, and trees are
 chosen uniformly, then the probability of a pear tree is simply the
-pear share, 0.1\% in farmland. That metric was rejected
+pear share, 0.37\% in farmland. That metric was rejected
 because it answers a question nobody asked. It conditions away the
 behaviour, which is the whole problem: the bird is almost never in a
 tree in the first place. The rejected metric overstates the grey
@@ -285,8 +368,8 @@ partridge, was also discarded, since the species differ by a factor of
 that does not exist.
 
 \section{Checks}
-\subsection{A Measurement Not Used in the Fit}
-The reality check uses the published price index totals, which were
+\subsection{A Transcription Check, Not a Reality Check}
+The cost check uses the published price index totals, which were
 deliberately held out of the model inputs. The model takes only the
 twelve item prices for one set of each gift. Summing those prices
 gives a one set cost of \$52,983.24, against a published total
@@ -296,13 +379,18 @@ count, $13-k$ deliveries for gift $k$, gives a true cost of
 \$223,602.76, against a published true cost of
 \$223,602.76 for all 364 gifts, a difference of
 \$0.00. The check passes exactly, to the cent, on both
-totals. What this validates is the counting and cost machinery: the
-repetition multipliers, the unit totals, and the transcription of the
-item prices. What it does not validate is any probability in the
-paper, and the paper does not pretend otherwise. A probability reality
-check of the same strength is not available, because nobody publishes
-the rate at which partridges sit in pear trees, which is precisely the
-missing measurement named at the end.
+totals. It is a transcription check, not a reality check, and it is
+named as such. The item prices and the totals come from the same
+published table, and the true cost is defined by the source as the
+repetition weighted sum, so the comparison has no independent
+information content: it cannot fail unless a digit is mistyped or a
+multiplier is miscounted. What it validates is exactly that,
+transcription and counting. A genuine reality check would require an
+independently measured quantity that the model predicts but did not use,
+such as a measured perch time budget or an observed gift success rate.
+No such measurement exists for any probability in this paper, which is
+precisely the missing measurement named at the end. A check that cannot
+fail is not a reality check.
 
 \subsection{Independent Recomputation}
 A separate verification script recomputes every headline by a second
@@ -318,19 +406,19 @@ with it exactly. Any of those checks failing stops the build.
 
 \section{Results}
 \subsection{Natural Occurrence}
-At a random instant in farmland, a grey partridge is in a pear tree
-with probability 9.9e-6\%, about one instant in
-10,000,000, which accumulates to 0.052 minutes,
-or 3.1 seconds, per bird per year spent in pear
-trees. A red-legged partridge is in a
-pear tree with probability 0.0021\%, about one instant in
-48,000, accumulating to 11 minutes per
+In farmland, a grey partridge spends 4e-5\% of its time in a
+pear tree, about one instant in
+2,700,000, which accumulates to 0.19 minutes,
+or 12 seconds, per bird per year spent in pear
+trees. A red-legged partridge spends
+0.008\% of its time in a pear tree, about one instant in
+13,000, accumulating to 41 minutes per
 bird per year. The species ratio is 210, and it comes
 entirely from the time budgets, since both species face the same
 assumed pear share. The baselines in Table~\ref{tab:headline} give
 those numbers neighbours to stand next to. A generic tree-using
 songbird spending 50\% of its time in trees would be
-in a pear tree 0.05\% of the time, 24
+in a pear tree 0.2\% of the time, 24
 times the red-legged partridge rate, which shows that even for a bird
 that likes trees, the pear share keeps the event rare in ordinary
 farmland. The ornament version, by contrast, succeeds
@@ -350,55 +438,71 @@ to time, at a rate approaching a few percent of instants, while a grey
 partridge beside the same orchard still essentially does not, because
 its constraint is behavioural rather than botanical.
 
+The timed observer reading shows what the ergodicity assumption hides.
+If all tree time were concentrated in an assumed
+2 hour dawn and dusk window, an observer
+watching inside that window would find the grey partridge in a pear
+tree 4e-4\% of the time and the red-legged partridge
+0.09\% of the time, a factor of 10 above
+the time shares, while an observer outside the window would find
+neither. The time share is the right answer to how much of a life is
+spent in pear trees; it is the wrong answer to when to look.
+
 Coveys soften the rarity only slightly. If covey members were
 independent, which they are not, since they move and flush together,
 the probability that at least one bird of a grey covey of
 15 is in a pear tree at a random instant would be
-1.5e-4\%, about one instant in 670,000,
+5.5e-4\%, about one instant in 180,000,
 and for a red-legged covey of 12 it would be
-0.025\%, about one instant in 4,000.
+0.093\%, about one instant in 1,100.
 Those covey figures are generous upper bounds, stated as such, because
 correlated movement means the whole covey is usually on the ground
 together.
 
 The Monte Carlo sampling over the guessed ranges gives a median of
-3.1e-6\% for the grey partridge, with an interval from
-5.9e-8\% to 1.7e-4\%, and a median of
-0.0017\% for the red-legged partridge, with an interval
-from 1.2e-4\% to 0.025\%. The medians sit below
+1.2e-5\% for the grey partridge, with an interval from
+3.1e-7\% to 4.5e-4\%, and a median of
+0.0064\% for the red-legged partridge, with an interval
+from 6.4e-4\% to 0.063\%. The medians sit below
 the deterministic central cases because the central time budgets were
 chosen as round behavioural translations rather than as geometric means
 of their ranges. The variance shares name the culprits. For the grey
 partridge, the guessed tree time budget carries
-69\% of the log variance and the pear share
-carries 31\%. For the red-legged partridge the
-split reverses, with tree time at 32\% and pear
-share at 68\%, because the red-legged time budget
-range is narrower. Either way, the uncertainty is dominated by guesses,
+79\% of the log variance, the preference
+multiplier 17\%, and prevalence, through tree
+density, 4.3\%. For the red-legged partridge, tree
+time carries 44\%, preference
+45\%, and prevalence 11\%,
+because the red-legged time budget range is narrower. Either way, the uncertainty is dominated by guesses,
 and the intervals, spanning roughly three orders of magnitude, say so
 honestly.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{fig_headline.pdf}
-\caption{Headline probabilities by estimand on a logarithmic scale.
-Natural occurrence, deliberate gift, and full list answers differ by
-orders of magnitude, which is why the estimands are kept separate.}
+\caption{Headline answers by reading on a logarithmic scale, with Monte Carlo
+intervals as whiskers. Time shares and per attempt probabilities have
+different units and are plotted together only for scale.}
 \label{fig:headline}
 \end{figure}
 
 \subsection{Being Given One}
 A deliberate attempt assembles the bird and the tree with probability
-73\% under the central guessed step rates, and
+70\% under the central guessed step rates, and
 achieves the literal staging, bird in tree at presentation, with
-probability 29\%. The staying step is the whole
+probability 30\%. The staying step is the whole
 difference, and it is the step with the least evidence behind it.
 Varying only that step across its range moves the literal success
 probability from 3.6\% to
 58\%. Varying every step to its pessimistic end
 gives 1.1\%, and varying every step to its optimistic end
-gives 77\%, so the honest statement is that a determined
+gives 77\%. Monte Carlo sampling over the step ranges
+gives a median assembled success of 50\%
+with an interval from 30\% to
+70\%, and a median literal success of
+20\% with an interval from
+4\% to 40\%, so the honest statement is that a determined
 giver probably can do this, with a success probability somewhere in the
-tens of percent, and the central 29\% should be
+tens of percent, and the central 30\% should be
 read as the middle of a guess rather than as a measurement. If failed
 attempts are paid for at the pair price and repeated independently, the
 expected spend per successful literal presentation is about
@@ -437,14 +541,22 @@ more units, and the expensive gifts are also repeated, so cost
 accumulates faster than the day count.
 
 The joint procurement probability is where the full list becomes
-genuinely hard. Under the central assumed per unit rates, the
-probability that every one of the 364 units is procured as
-specified is 0.79\%, and the probability that all twelve
+genuinely hard. The unit split is stated plainly so the product can be
+checked: 184 bird units and 12 pear tree units
+are separate units, each at the assumed 99\% and
+99\% success rates respectively, alongside
+40 ring units and 140 performer slots.
+Under the central assumed per unit rates, the probability that every
+unit is procured as specified is 0.8\%. The rings are nearly
+inert in that product: removing all 40 of them moves the
+figure only to 0.8\%, because their combined failure
+share is 3.9\%, so the exponent is carried almost
+entirely by the bird, tree, and performer units, and the probability that all twelve
 delivery days also land on schedule multiplies that down to
-0.62\%, since the schedule factor alone is
+0.6\%, since the schedule factor alone is
 78\%. The literal version multiplies by the staying
 probability for each of the twelve partridge presentations, a factor
-of 0.0017\% on its own, giving 1.0e-5\%, about
+of 0.0017\% on its own, giving 1e-5\%, about
 one attempt in 9,600,000. Uniform per unit benchmarks
 show how unforgiving the exponent is: at a uniform success rate of
 ninety eight percent per unit, the full list succeeds
@@ -455,6 +567,35 @@ ninety eight percent per unit, the full list succeeds
 number of failed units is 3.6, which is the
 intuition behind the product: a list this long does not need bad luck
 to fail, it needs only ordinary luck applied 364 times.
+One inconsistency between the second and third readings is stated
+plainly rather than smoothed over. The single gift chain sources a bird
+at 85\%, a tree at 95\%, and
+same day assembly at 90\%, while the full list assumes
+99\% per bird unit and 99\%
+per tree unit. The full list rates are bulk procurement rates: a
+standing order with a supplier, planned months ahead, with the schedule
+factor carrying the timing risk separately. The gift chain rates are
+one off retail rates for a single presentation. That distinction
+justifies some gap, but not all of it, so the full list is also computed
+with the twelve partridge and tree pairs at gift chain rates instead of
+unit rates. That stress case gives 0.02\% assembled
+and on schedule, a factor of 36 below the central
+case. The central full list headline should therefore be read as the
+optimistic bulk end of the range, with the gift rate stress as the
+retail end. Applying the single gift bird rate to all
+184 bird units would be a different and indefensible model,
+since the other birds are procured in bulk flocks, not one presentation
+at a time.
+
+Monte Carlo sampling over the per unit ranges gives a median assembled
+success of 1e-4\% with an interval from
+3e-8\% to 0.3\%, and a
+median literal success of 1e-9\% with an
+interval from 6e-18\% to
+3e-4\%. Those intervals span many orders of
+magnitude because small changes in a per unit rate are raised to
+hundreds of units. The central case is therefore an order of magnitude
+statement, and the interval is the result.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{fig_cumulative.pdf}
@@ -474,16 +615,15 @@ pair is a small share of the total.}
 \subsection{Stress Tests}
 Figure~\ref{fig:stress} varies the first estimand assumptions one at a
 time. Across the non-orchard stress cases, the grey partridge
-probability ranges from 9.9e-8\% to
-9.9e-5\% and the red-legged probability from
-2.1e-4\% to 0.021\%. The qualitative
-headline survives every stress case: the grey partridge remains below
-one hundredth of one percent of instants outside an orchard, the
-red-legged partridge remains in the thousandths to hundredths of a
-percent, and the species ordering never flips. The biggest single
-mover for the grey partridge is its tree time budget, and for the
-red-legged partridge it is the pear share, matching the variance
-shares. For the gift estimand, the staying probability is the biggest
+time share ranges from 3.7e-7\% to
+3.7e-4\% and the red-legged time share from
+5.3e-4\% to 0.039\%. The qualitative
+headline survives every stress case: the grey partridge remains a tiny
+fraction of one percent of time outside an orchard, the red-legged
+partridge remains well below one percent, and the species ordering never
+flips. The biggest single mover for the grey partridge is its tree time
+budget, and for the red-legged partridge tree time and preference are
+comparable, matching the variance shares. For the gift estimand, the staying probability is the biggest
 mover, as shown above. For the full list, performer slot success is the
 biggest mover among the unit rates: dropping it to its pessimistic end
 takes the assembled probability to 4.1e-6\%, while
@@ -512,17 +652,21 @@ statements: tree roosting not reported for the grey partridge, and
 perching on low trees not infrequent for the red-legged partridge. The
 flip thresholds show how wrong those translations would have to be to
 change the conclusions. For a red-legged partridge in ordinary farmland
-to spend one percent of its instants in a pear tree, it would need
-14,000 minutes per day in trees, which is more
-minutes than a day contains at the assumed pear share, or equivalently
-the pear share of its landscape would need to be 0.48
-as a fraction, which is an orchard rather than farmland. For the grey
-partridge, the required pear share at its central time budget is
-100 as a fraction, which is impossible, since a
-share cannot exceed one. The grey conclusion is therefore robust in a
-strong sense: no landscape composition fixes it, because the bird does
-not go up trees. The red-legged conclusion is landscape dependent, and
-the orchard scenario is the honest exception.
+to spend one percent of its time in a pear tree at the central
+prevalence share, it would need 3,900 minutes
+per day in trees. A day contains only 1440 minutes, so that route is
+closed; the other route is landscape, since the pear share of its
+landscape would need to be 0.48 as a fraction, which
+is an orchard rather than farmland. For the grey partridge, the
+required pear share at its central time budget is
+100 as a fraction, at the edge of impossible,
+since a share cannot exceed one. That statement should be read honestly:
+the grey conclusion is robust to landscape only because it is entirely
+dependent on the guessed time budget. If the budget is wrong by orders
+of magnitude, the conclusion moves with it, and the detection limit
+bound in the method section is what disciplines the guess. The
+red-legged conclusion is landscape dependent, and the orchard scenario
+is the honest exception.
 
 For the full list, the flip threshold is a uniform per unit success
 rate of 99.81\%, which is what a fifty percent
@@ -535,15 +679,15 @@ specified model, and the paper's strict reading should be understood
 as measuring the song's specification, not the feasibility of a
 generous December.
 
-The pear share assumption could also be wrong in either direction.
-Ornamental pear trees in gardens and streets are not counted in the
-harvested area, so the true pear tree count is higher than the orchard
-count used here, while the farmland perchable population includes many
-trees that a partridge would never choose. The stress range of two
-orders of magnitude is intended to cover that disagreement, and the
-headline ordering survives it, but the second significant figure of
-the natural occurrence probabilities should not be trusted. Neither
-should the first, particularly. The order of magnitude is the result.
+The pear prevalence reconstruction could also be wrong in either
+direction. Ornamental pear trees in gardens and streets are not counted
+in the harvested area, so the true pear tree count is higher than the
+orchard count used here, while the agricultural land denominator
+includes vast pasture and regions without partridges, and the assumed
+tree density is unmeasured. The preference multiplier covers selection
+separately from prevalence. The headline ordering survives the combined
+ranges, but probabilities built from guessed inputs are rounded to one
+significant figure for a reason. The order of magnitude is the result.
 
 \section{Limitations}
 \begin{itemize}
@@ -551,10 +695,11 @@ should the first, particularly. The order of magnitude is the result.
 behaviour reports. No measured perch time budget for either species
 was found, and the natural occurrence intervals span orders of
 magnitude for exactly that reason.
-\item The farmland pear share is assumed, anchored only in order of
-magnitude by the global tree count calculation. Pear prevalence beside
-actual partridge habitat was not measured, and ornamental pear trees
-are missing from the harvested area input.
+\item The farmland pear prevalence share is a per area reconstruction
+using an assumed tree density. Pear prevalence beside actual partridge
+habitat was not measured, ornamental pear trees are missing from the
+harvested area input, and the preference multiplier that converts
+prevalence to use is assumed.
 \item The global tree estimate counts forest trees, so the global pear
 share mixes an orchard numerator with a forest denominator. It is used
 as a floor and an anchor, not as the farmland answer.
@@ -566,30 +711,33 @@ succeeds at the assumed rates.
 members, and the twelve staying events. Real failures correlate, which
 would widen every interval and could move the joint probabilities in
 either direction.
-\item The model treats a random instant uniformly across the day and
-year. Perching, if it happens, is probably concentrated at particular
-hours and seasons, so a well timed observer would do better than the
-random instant probability suggests.
-\item Animal welfare, legality, and the practicalities of keeping the
-birds are outside the model. The probabilities describe staging and
-procurement arithmetic, not advice.
+\item The headline natural occurrence quantity is a time share. Its
+equality with a random instant probability needs the ergodicity
+assumption stated in the method section, and perching clumped at dawn,
+dusk, or in particular seasons breaks that equality for any particular
+observer, as the timed observer reading shows.
+\item The priced bird is a captive bred game bird and the modelled
+birds are wild. Legality and welfare are discussed in the method
+section; the probabilities describe procurement arithmetic, not advice
+or instructions.
 \end{itemize}
 
 \section{Conclusion}
 Getting a partridge in a pear tree depends entirely on which verb is
-doing the work. Left to itself, a grey partridge is in a pear tree
-9.9e-6\% of the time and a red-legged partridge
-0.0021\% of the time, because one species essentially never uses
+doing the work. Left to itself, a grey partridge spends
+4e-5\% of its time in a pear tree and a red-legged partridge
+0.008\% of the time, because one species essentially never uses
 trees and pear trees are a small share of the trees that exist. With a
-determined giver, the same staging succeeds 29\% of
+determined giver, the same staging succeeds 30\% of
 the time under guessed procurement rates, at a pair price of
 \$430.18 in which the tree is most of the money. Extended to
 the full song, the list runs to 364 units and
 \$223,602.76, succeeds as an assembled and on schedule delivery
-0.62\% of the time, and succeeds literally, with the
-bird in the tree at all twelve presentations, 1.0e-5\% of
+0.6\% of the time, and succeeds literally, with the
+bird in the tree at all twelve presentations, 1e-5\% of
 the time. The counting and cost machinery behind those figures
-reproduces the published index totals exactly, while the probabilities
+passes a transcription check against the published index totals, which
+validates transcription only, while the probabilities
 rest on labelled guesses whose ranges are carried through every stress
 test. The one measurement that would most change the answer is a
 direct time budget study, by GPS tag with an accelerometer or by
@@ -650,8 +798,9 @@ Day & Units & Cumulative & Day cost (\$) & Cumulative (\$)\\\midrule
 \end{table}
 
 \begin{thebibliography}{00}
-\bibitem{cornell} Cornell Lab of Ornithology, ``Do partridges occur in
-pear trees?'' \emph{All About Birds}. [Online]. Available:
+\bibitem{cornell} Cornell Lab of Ornithology, reader question page, ``Do partridges
+occur in pear trees?'' \emph{All About Birds}. A question and answer
+page, not a habitat summary. [Online]. Available:
 \url{https://www.allaboutbirds.org/news/what-can-you-tell-us-about-the-habitat-associations-of-partridges-and-in-particular-whether-pear-trees-are-ever-involved/}
 \bibitem{greyroost} ``Night-time movements and roosting habitat
 selection of Grey Partridges \emph{Perdix perdix} in the agricultural
@@ -672,6 +821,20 @@ planting density by orchard system. [Online]. Available:
 Abstract read.
 \bibitem{pearprod} ``Pear,'' world production summary citing FAOSTAT.
 [Online]. Available: \url{https://en.wikipedia.org/wiki/Pear}
+\bibitem{faoland} Food and Agriculture Organization, ``Land statistics
+2001--2024: global, regional and country trends,'' FAOSTAT Analytical
+Brief No. 129, 2026. Summary read.
+\bibitem{woodpasture} ``Agroforestry systems of high nature and cultural
+value in Europe,'' \emph{Agroforestry Systems}, 2018, tree densities in
+wood pastures from a few to about one hundred per hectare. Search
+summary read.
+\bibitem{bto} British Trust for Ornithology, ``Wild Bird Indicators,''
+farmland bird indicator and grey partridge decline of at least ninety
+percent since 1970. Search summary read.
+\bibitem{monitoring} ``Recent changes in the reproductive success of
+farmland birds: the declining grey partridge as a case study,''
+\emph{Wildlife Biology}, 2021, long term covey surveys and radiotracking
+studies. Search summary read.
 \bibitem{pnc} PNC Bank, ``PNC's 2026 Christmas Price Index,'' press
 release, Dec. 1, 2026. [Online]. Available:
 \url{https://www.prnewswire.com/news-releases/pncs-2026-christmas-price-index-holiday-inflation-cools-but-the-band-gets-a-raise-302952987.html}
